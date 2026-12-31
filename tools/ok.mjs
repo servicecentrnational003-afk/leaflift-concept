@@ -1,0 +1,2 @@
+import sharp from 'sharp'; import fs from 'fs';
+for(const f of fs.readdirSync('ref/up')){const a=await sharp('ref/up/'+f).removeAlpha().resize(64,36,{fit:'fill'}).raw().toBuffer(),b=await sharp('ref/'+f).removeAlpha().resize(64,36,{fit:'fill'}).raw().toBuffer();let e=0,m=0;for(let i=0;i<a.length;i++){const q=Math.abs(a[i]-b[i]);e+=q;m=Math.max(m,q)}const good=e/a.length<4&&m<60;console.log(f,(e/a.length).toFixed(2),m,good?'ok':'BAD');if(!good&&process.argv[2])fs.unlinkSync('ref/up/'+f)}
