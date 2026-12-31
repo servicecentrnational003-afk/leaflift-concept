@@ -1,0 +1,1 @@
+{"name":"leaflift","private":true,"type":"module","scripts":{"build":"node tools/pack.mjs"},"devDependencies":{"@fontsource-variable/sora":"^6.0.2","@tensorflow/tfjs":"^4.11.0","@upscalerjs/esrgan-medium":"^1.0.0","esbuild":"^0.28.2","potrace":"^2.1.8","puppeteer-core":"^26.3.0","sharp":"^0.35.6","upscaler":"^1.0.0"}}

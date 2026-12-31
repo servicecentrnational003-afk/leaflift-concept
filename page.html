@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaflift, greens grown above the city</title>
+<meta name="description" content="Ride the lift down through a vertical farm with one lettuce, from the lamps on the top floor to your table. A website concept by SFX Studio.">
+<meta name="theme-color" content="#bcf303">
+<meta property="og:title" content="Leaflift, greens grown above the city"><meta property="og:image" content="img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sora;src:url(fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--deep:#0c4a34;--lime:#9ef01a;--mint:#58c596;--cloud:#f6f8f5;--lilac:#cdb0de;--slab:clamp(120px,24vh,210px)}
+*{box-sizing:border-box;margin:0}html{background:#bcf303;color:var(--deep);font:400 17px/1.5 Sora,system-ui,sans-serif;-webkit-text-size-adjust:100%}body{overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--deep);outline-offset:3px;box-shadow:0 0 0 3px var(--cloud)}
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+main{position:relative}section{position:relative}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#top{height:170vh}#farm{height:400vh}#harvest{height:260vh}#packing{height:560vh}#lobby{height:380vh}#street{height:340vh}#table{height:200vh}.slab{height:var(--slab)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:0 4.5vw;pointer-events:none}header>*{pointer-events:auto}
+.tab{display:flex;align-items:center;background:var(--cloud);padding:16px 18px 13px;min-height:56px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.tab svg{height:27px;display:block}#box{gap:10px}#box b{background:var(--lime);min-width:26px;height:26px;line-height:26px;text-align:center;font-size:13px;padding:0 6px}
+@media(hover:hover){.tab:hover{transform:translateY(5px)}}
+.intro{position:absolute;left:4.5vw;top:var(--under,70vh);width:min(34ch,42vw);font-size:clamp(16px,1.3vw,20px);font-weight:500;line-height:1.45}
+.cap.slim{width:260px;bottom:4vh}
+/* captions are paper sleeves, like the ones on the trays */
+.cap{position:absolute;background:var(--c,var(--lime));padding:26px 30px 28px;width:min(430px,calc(100vw - 40px));clip-path:inset(0 100% 0 0);transform:translateX(-24px);transition:clip-path .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1);left:4.5vw;bottom:9vh}.cap.on{clip-path:inset(0 0 0 0);transform:none}
+.cap.r{left:auto;right:calc(4.5vw + 96px);clip-path:inset(0 0 0 100%);transform:translateX(24px)}.cap.r.on{clip-path:inset(0 0 0 0);transform:none}
+.cap h2{font-weight:700;font-size:clamp(25px,2.35vw,36px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}.cap p{margin-top:12px;max-width:44ch}.cap button{margin-top:18px;background:var(--deep);color:var(--cloud);font-weight:600;font-size:15px;padding:13px 18px;min-height:48px;display:flex;gap:12px;align-items:center}.cap button i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;transition:.4s}.cap button[aria-pressed=true] i{background:#ff6cf0;box-shadow:0 0 14px #ff6cf0}
+.taste{position:absolute;left:calc(var(--x) - 230px);right:auto;top:clamp(74px,11.5vh,104px);text-align:center;opacity:0;transform:translateY(18px);transition:opacity .28s,transform .5s cubic-bezier(.2,.8,.2,1);background:none;width:460px;padding:0 20px;clip-path:none;bottom:auto}.taste.on{opacity:1;transform:none}.taste h2{font-size:clamp(26px,3vw,46px)}.taste p{margin:6px auto 0;font-weight:500}
+#ui{position:absolute;left:0;top:0;width:340px;height:640px;transform-origin:0 0;background:#eaf3ee;overflow:hidden;visibility:hidden;font-size:13px;line-height:1.3;pointer-events:none;display:flex;flex-direction:column}#ui.near{pointer-events:auto}
+#ui>h2{height:92px;flex:none;display:flex;align-items:flex-end;padding:0 18px 14px;font-size:27px;letter-spacing:-.03em;color:#fff;background:linear-gradient(100deg,#0c4a34,#2f9a58 70%,#9ef01a)}.items{list-style:none;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}.item{background:#fff;padding:8px 9px 9px;display:flex;flex-direction:column}.item.in{background:#e6fbc4}.item img{height:92px;width:auto;align-self:center;display:block}.item h3{font-size:13.5px;font-weight:600;margin-top:6px}.item div{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.item button{width:44px;height:40px;font-size:20px;font-weight:600;background:var(--deep);color:#fff;line-height:1}.item .less{background:#dfe9e3;color:var(--deep)}button:disabled{opacity:.35;cursor:default}.item output{font-weight:700;font-size:16px}
+.pay{padding:4px 12px 14px;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}.pay p{grid-column:1/3;font-weight:700;font-size:16px}.pay button{min-height:46px;padding:0 14px;font-weight:600;font-size:14px;background:#fff}.pay #send{background:var(--deep);color:#fff}
+#lift{position:fixed;z-index:4;right:4.5vw;bottom:5vh;width:76px;background:var(--cloud);padding:12px 13px 8px;text-align:center}#lift svg{display:block;width:100%;height:auto;overflow:visible}#lift path{fill:#c9d6ce;transition:fill .4s,transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:0 100%}#lift a:hover path,#lift a:focus-visible path{fill:var(--mint)}#lift a.lit path{fill:var(--f)}#lift a[aria-current] path{transform:scale(1.09)}#lift p{font-size:12px;font-weight:600;margin-top:6px}#lift a:focus-visible{outline-offset:0}
+#end{position:relative;background:var(--deep);color:var(--cloud);overflow:hidden;z-index:6}#wall{display:block;width:100%;height:min(86vh,780px);touch-action:pan-y}
+.foot{position:absolute;left:4.5vw;bottom:clamp(24px,6vh,60px);background:var(--lime);color:var(--deep);padding:30px 32px 32px;width:min(560px,91vw)}.foot h2{font-size:clamp(30px,3.6vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}.foot p{margin-top:14px;font-size:15px}.foot a{display:inline-block;margin-top:18px;background:var(--deep);color:var(--cloud);font-weight:600;font-size:15px;padding:13px 18px;text-decoration:none}
+@media(max-width:760px){html{font-size:16px}header{padding:0 20px}.tab{padding:13px 13px 11px;min-height:50px}.tab svg{height:23px}.intro{left:20px;width:auto;right:20px;font-size:16px}.cap{left:20px;bottom:24px;padding:20px 20px 22px}.cap.r{left:20px;right:auto}.cap.slim{bottom:24px}.cap:not(.taste){width:calc(100vw - 40px);padding-right:92px}#lift{right:20px;bottom:24px;width:62px;padding:9px 10px 6px}#lift p{font-size:11px}.cap.taste{left:0;width:100%;bottom:auto;top:78px;padding:0 20px}.taste h2{font-size:30px}.cap.far{bottom:auto;top:68px;padding:14px 16px;display:none}#wall{height:92vh}.foot{left:20px;width:calc(100vw - 40px);bottom:20px}}
+@media(max-width:760px){#lift{transition:opacity .3s,visibility .3s}.atui #lift{opacity:0;visibility:hidden}}
+@media(max-aspect-ratio:85/100){.cap.far{display:none}.cap.taste{left:0;width:100%}}
+@media(max-height:520px){.intro{font-size:14px;width:44vw;line-height:1.35}.cap.taste{top:10px;padding:0 20px}.taste h2{font-size:22px}.taste p{display:none}#lift{width:52px;padding:7px 8px 4px;bottom:14px}#lift p{font-size:10px;margin-top:3px}.cap{padding:16px 20px;bottom:16px}.cap p{margin-top:6px;font-size:14px}}
+/* plain version: no graphics card, or motion switched off */
+.flat #stage,.flat #lift{display:none}.flat section[data-s]{height:auto}.flat .slab{height:10px;background:var(--lime)}.flat .pin{position:relative;height:auto;min-height:100vh;background:var(--bg) center/cover;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:16px;padding:110px 4.5vw 7vh}.flat .cap,.flat .intro,.flat #ui{position:relative;inset:auto;clip-path:none;transform:none;opacity:1;visibility:visible;pointer-events:auto;display:block;text-align:left}.flat #ui{display:flex}.flat .taste{background:var(--cloud);padding:14px 18px;width:min(430px,100%)}.flat h1.sr{position:static;clip-path:none;width:auto;height:auto;font-weight:800;font-size:clamp(44px,8vw,110px);line-height:.98;letter-spacing:-.045em;text-transform:uppercase;max-width:6.4em}.flat #lamps{display:none}
+.flat #top .pin{--bg:url(img/lettuce.webp);background-size:auto 80%;background-position:right 4vw center;background-repeat:no-repeat;justify-content:center}.flat #farm .pin{--bg:url(img/hall.webp)}.flat #harvest .pin{--bg:url(img/tech.webp)}.flat #packing .pin{--bg:url(img/room.webp)}.flat #lobby .pin{--bg:url(img/vend.webp)}.flat #street .pin{--bg:url(img/van.webp)}.flat #table .pin{--bg:url(img/desk.webp)}
+@media(max-width:760px){.flat #top .pin{background-size:92% auto;background-position:center bottom;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header><a class="tab" href="#top" data-go="top" aria-label="Leaflift, back to the top"><svg viewBox="0 0 3400 1200" aria-hidden="true">%LOGO%</svg></a><a class="tab" id="box" href="#lobby" data-go="lobby:.75">Your box <b>0</b></a></header>
+<nav id="lift" aria-label="Floors"><svg viewBox="30 20 720 1160">%LIFT%</svg><p aria-hidden="true">Top</p></nav>
+<main>
+<section id="top" data-s="top"><div class="pin"><h1 class="sr">Grown above the city</h1><p class="intro">This lettuce lives on the top floor. Scroll, and ride the lift down with it until it reaches your table.</p></div></section>
+<div class="slab" data-name="5  Farm"></div>
+<section id="farm" data-s="farm"><div class="pin"><div class="cap" data-at="farm" data-in=".3,.93"><h2>This is the whole field</h2><p>One aisle, racks up to the ceiling, lamps instead of weather. The roots hang in water, so there is no soil to wash off.</p><button id="lamps" aria-pressed="false"><i></i><span>Switch to pink lamps</span></button></div></div></section>
+<div class="slab" data-name="4  Harvest"></div>
+<section id="harvest" data-s="harvest"><div class="pin"><div class="cap r" style="--c:#8fdcb8" data-at="harvest" data-in=".42,1"><h2>Picked after you order</h2><p>Nobody cuts anything until your order comes in. The roots stay on to the last minute, which keeps the leaves crisp.</p></div></div></section>
+<div class="slab" data-name="3  Packing"></div>
+<section id="packing" data-s="packing"><div class="pin">%TASTE%</div></section>
+<div class="slab" data-name="1  Lobby"></div>
+<section id="lobby" data-s="lobby"><div class="pin"><div class="cap far" style="--c:#8fdcb8" data-at="lobby" data-in=".42,1"><h2>The screen works, tap it</h2><p>The machine stands in the lobby, open all night. Fill a box here, or let the van bring it to you.</p></div><div id="ui"><h2>Fresh today</h2><ul class="items">%ITEMS%</ul><div class="pay"><p id="sum"></p><button id="clear">Clear</button><button id="send">Send to my door</button></div><p id="say" class="sr" role="status"></p></div></div></section>
+<div class="slab" data-name="0  Street"></div>
+<section id="street" data-s="street"><div class="pin"><div class="cap" data-at="street" data-in=".5,1"><h2>Your box is in the van</h2><p id="load"></p></div></div></section>
+<section id="table" data-s="table"><div class="pin"><div class="cap slim" style="--c:var(--cloud)" data-at="table" data-in=".25,1"><h2>And then lunch</h2><p>The box folds flat. The bag is yours to keep.</p></div></div></section>
+</main>
+<footer id="end"><canvas id="wall" aria-hidden="true" data-p='%WALL%'></canvas><div class="foot"><h2>From the roof to your table in one ride</h2><p>Leaflift is a brand and website concept by SFX Studio. The farm is invented, nothing here is for sale, and the photographs are AI-generated.</p><a href="#top" data-go="top">Ride back up</a></div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
